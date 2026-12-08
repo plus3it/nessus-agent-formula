@@ -3,7 +3,7 @@
 # This sls file will install the Nessus agent and assumes that
 # the required Nessus server configurations will be provided in the
 # pillar configuration.
-# In addiont, the sls file requires that the salt winrepo has been
+# In addition, the sls file requires that the salt winrepo has been
 # configured with a `nessus agent` pkg definition
 
 {%- for log_file,log_rotation in nessus.log_config.items() %}

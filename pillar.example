@@ -17,7 +17,7 @@ nessus-agent:
     #version: '7.0.3.20013'
 
     # `log_config` sets the logging retention configuration for the desired log
-    # file within the Nessus Agent for the.
+    # file within the Nessus Agent.
     #log_config:
     #  c:\\\\ProgramData\\\\Tenable\\\\Nessus Agent\\\\nessus\\\\logs\\\\www_server.log:
     #    rotation_strategy: 'daily'
@@ -53,7 +53,7 @@ nessus-agent:
     #nessus_groups: 'NessusAgents'
 
     # `log_config` sets the logging retention configuration for the desired log
-    # file within the Nessus Agent for the.
+    # file within the Nessus Agent.
     #log_config:
     #  /opt/nessus_agent/var/nessus/logs/www_server.log:
     #    rotation_strategy: 'size'

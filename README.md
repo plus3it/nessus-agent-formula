@@ -1,7 +1,7 @@
 # nessus-agent-formula
 
-This Salt formula will install the Nessus Agent and, if all Nessus server parameters
-are provided, will also link the agent to the server.  This formula supports
+This Salt formula will install the Nessus Agent. On Linux, it also links the agent
+to the Nessus server using the Nessus server parameters, and starts the agent.  This formula supports
 both Windows and Linux.
 
 On Windows, the formula depends on the Salt Windows Package Manager (`winrepo`),
@@ -13,10 +13,22 @@ Note: The Nessus Agent installation has specific storage-requirements in order f
 ## Available States
 
 -   [nessus-agent](#nessus-agent)
+-   [nessus-agent.elx](#nessus-agentelx)
+-   [nessus-agent.windows](#nessus-agentwindows)
 
 ### nessus-agent
 
-Installs the Nessus Agent.
+Installs the Nessus Agent. On Linux, it includes `nessus-agent.elx`. On Windows,
+it includes `nessus-agent.windows`.
+
+### nessus-agent.elx
+
+Installs the Nessus Agent (`nessus-agent.elx.install`), then links it to the
+Nessus server and starts the service (`nessus-agent.elx.configure`).
+
+### nessus-agent.windows
+
+Installs the Nessus Agent from the `winrepo` package definition.
 
 ## Windows Configuration
 
@@ -99,7 +111,7 @@ nessus-agent:
 
 ### `nessus-agent:lookup:nessus_key`
 
-The `nessus_key` parameter is 64 hexadecimal-digit key to the Nessus management server .
+The `nessus_key` parameter is 64 hexadecimal-digit key to the Nessus management server.
 
 >**Required**: `False`
 >
@@ -115,7 +127,7 @@ nessus-agent:
 
 ### `nessus-agent:lookup:nessus_port`
 
-The `nessus_port` parameter is the port number to access the Nessus management server .
+The `nessus_port` parameter is the port number to access the Nessus management server.
 
 >**Required**: `False`
 >
@@ -181,7 +193,7 @@ nessus-agent:
     log_config:
       <file-path-to-log-file>:
         rotation_strategy: ''
-        rotation_size: ''
+        rotation_time: ''
         max_size: ''
         max_files: ''
 ```
@@ -202,21 +214,21 @@ A reporter containing the log file path must be present in `log.json` or
 the logging configurations will not be added.  Adding additional reporters to
 `log.json` is outside the scope of the Nessus Agent Salt formula.
 
-### `nessus-agent:lookup:<file-path-to-log-file>:rotation_strategy`
+### `nessus-agent:lookup:log_config:<file-path-to-log-file>:rotation_strategy`
 
 The `rotation_strategy` parameter can be set to `daily` or `size`.
 
-### `nessus-agent:lookup:<file-path-to-log-file>:rotation_time`
+### `nessus-agent:lookup:log_config:<file-path-to-log-file>:rotation_time`
 
 The `rotation_time` parameter is the rotation time in `seconds`.  Used when
 `rotation_strategy` is set to `daily`.
 
-### `nessus-agent:lookup:<file-path-to-log-file>:max_size`
+### `nessus-agent:lookup:log_config:<file-path-to-log-file>:max_size`
 
 The `max_size` parameter is the rotation size in `bytes`.  Used when
 `rotation_strategy` is set to `size`.
 
-### `nessus-agent:lookup:<file-path-to-log-file>:max_files`
+### `nessus-agent:lookup:log_config:<file-path-to-log-file>:max_files`
 
 The `max_files` parameter is the maximum number of files retained in the file
 rotation.  Used whether `rotation_strategy` is set to `daily` or `size`.

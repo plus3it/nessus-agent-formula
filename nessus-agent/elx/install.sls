@@ -3,7 +3,7 @@
 #
 #################################################################
 {%- from tpldir ~ '/map.jinja' import nessus with context %}
-{%- set nessus_root = '/opt/nessus_agent'%}
+{%- set nessus_root = '/opt/nessus_agent' %}
 {%- set real_nessus_log = '/var/log/nessus/logs' %}
 {%- set real_nessus_tmp = '/var/tmp/nessus' %}
 
@@ -76,8 +76,8 @@ Pre-Create Nessus Temp Directory:
 
 # Ensure that any "leftover" files Nessus may have created get cleaned up by the
 # systemd-tmpfiles service (service only runs daily, so the "10min" value may be
-# effectively moot
-Setup systmed tmpfiles service entry:
+# effectively moot)
+Setup systemd tmpfiles service entry:
   file.managed:
     - name: '/etc/tmpfiles.d/nessus_agent.conf'
     - contents: |
